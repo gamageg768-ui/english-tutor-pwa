@@ -11,7 +11,7 @@ const LoginPage: React.FC<LoginPageProps> = ({ onSwitchToSignup }) => {
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
     const [isLoading, setIsLoading] = useState(false);
-    const { login } = useAuth();
+    const { login, loginAsGuest } = useAuth();
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -95,6 +95,25 @@ const LoginPage: React.FC<LoginPageProps> = ({ onSwitchToSignup }) => {
                                 }`}
                         >
                             {isLoading ? 'Signing in...' : 'Sign in'}
+                        </button>
+                    </div>
+
+                    <div className="relative">
+                        <div className="absolute inset-0 flex items-center">
+                            <div className="w-full border-t border-gray-300" />
+                        </div>
+                        <div className="relative flex justify-center text-sm">
+                            <span className="px-2 bg-white text-gray-500">or</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <button
+                            type="button"
+                            onClick={loginAsGuest}
+                            className="w-full flex justify-center py-2 px-4 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50"
+                        >
+                            Continue as Guest
                         </button>
                     </div>
                 </form>
