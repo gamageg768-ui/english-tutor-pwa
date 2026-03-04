@@ -1,0 +1,38 @@
+Database initialized successfully
+Loaded 500 situations
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:7860
+ * Running on http://192.168.8.100:7860
+Press CTRL+C to quit
+127.0.0.1 - - [11/Feb/2026 12:24:51] "GET /api/health HTTP/1.1" 200 -
+127.0.0.1 - - [11/Feb/2026 12:25:55] "POST /api/auth/register HTTP/1.1" 400 -
+127.0.0.1 - - [11/Feb/2026 12:26:50] "POST /api/auth/register HTTP/1.1" 400 -
+127.0.0.1 - - [11/Feb/2026 12:27:05] "POST /api/auth/register HTTP/1.1" 200 -
+127.0.0.1 - - [11/Feb/2026 12:29:49] "OPTIONS /api/auth/register HTTP/1.1" 200 -
+127.0.0.1 - - [11/Feb/2026 12:29:51] "POST /api/auth/register HTTP/1.1" 409 -
+127.0.0.1 - - [11/Feb/2026 12:29:59] "OPTIONS /api/auth/register HTTP/1.1" 200 -
+127.0.0.1 - - [11/Feb/2026 12:30:01] "POST /api/auth/register HTTP/1.1" 200 -
+127.0.0.1 - - [11/Feb/2026 12:30:01] "OPTIONS /api/auth/login HTTP/1.1" 200 -
+127.0.0.1 - - [11/Feb/2026 12:30:02] "POST /api/auth/login HTTP/1.1" 200 -
+127.0.0.1 - - [11/Feb/2026 12:30:02] "OPTIONS /api/sync HTTP/1.1" 200 -
+127.0.0.1 - - [11/Feb/2026 12:30:02] "POST /api/sync HTTP/1.1" 422 -
+127.0.0.1 - - [11/Feb/2026 12:30:02] "OPTIONS /api/api/situations HTTP/1.1" 404 -
+127.0.0.1 - - [11/Feb/2026 12:30:02] "OPTIONS /api/api/stats HTTP/1.1" 404 -
+127.0.0.1 - - [11/Feb/2026 12:30:16] "OPTIONS /api/api/situations HTTP/1.1" 404 -
+127.0.0.1 - - [11/Feb/2026 12:30:17] "OPTIONS /api/api/situations HTTP/1.1" 404 -
+127.0.0.1 - - [11/Feb/2026 12:30:21] "OPTIONS /api/api/stats HTTP/1.1" 404 -
+127.0.0.1 - - [11/Feb/2026 12:40:39] "OPTIONS /api/api/situations HTTP/1.1" 404 -
+127.0.0.1 - - [11/Feb/2026 12:40:40] "OPTIONS /api/api/situations HTTP/1.1" 404 -
+127.0.0.1 - - [11/Feb/2026 12:40:41] "OPTIONS /api/api/situations HTTP/1.1" 404 -
+127.0.0.1 - - [11/Feb/2026 13:52:50] "GET /api/situations HTTP/1.1" 401 -
+127.0.0.1 - - [11/Feb/2026 13:52:50] "GET /api/stats HTTP/1.1" 401 -
+127.0.0.1 - - [11/Feb/2026 13:52:50] "GET /api/situations HTTP/1.1" 401 -
+127.0.0.1 - - [11/Feb/2026 13:52:50] "GET /api/stats HTTP/1.1" 401 -
+127.0.0.1 - - [11/Feb/2026 13:52:54] "OPTIONS /api/sync HTTP/1.1" 200 -
+127.0.0.1 - - [11/Feb/2026 13:52:54] "POST /api/sync HTTP/1.1" 422 -
+127.0.0.1 - - [11/Feb/2026 13:52:54] "OPTIONS /api/api/situations HTTP/1.1" 404 -
+127.0.0.1 - - [11/Feb/2026 13:52:54] "OPTIONS /api/api/stats HTTP/1.1" 404 -
+127.0.0.1 - - [11/Feb/2026 13:53:05] "OPTIONS /api/api/situations HTTP/1.1" 404 -

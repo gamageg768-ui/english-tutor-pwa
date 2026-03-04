@@ -1,0 +1,674 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  font-feature-settings: 'cv11', 'ss01';
+  font-variation-settings: 'opsz' 32;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+#root {
+  width: 100%;
+}
+
+/* ==================== iOS LIGHT THEME ==================== */
+
+html.light-theme {
+  color-scheme: light;
+}
+
+/* Main background */
+html.light-theme body,
+html.light-theme #root > div {
+  background: #f2f2f7 !important;
+}
+
+/* Cards and containers - exclude nav buttons */
+html.light-theme .backdrop-blur-xl:not(.nav-slider *):not(nav *),
+html.light-theme .backdrop-blur-md:not(.nav-slider *):not(nav *),
+html.light-theme .backdrop-blur-sm:not(.nav-slider *):not(nav *) {
+  background: rgba(255, 255, 255, 0.82) !important;
+  backdrop-filter: blur(28px) saturate(200%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(200%) !important;
+  border: none !important;
+  box-shadow: 0 20px 40px -32px rgba(0, 0, 0, 0.45), 0 6px 16px -12px rgba(0, 0, 0, 0.25) !important;
+  transition: transform 400ms ease, box-shadow 400ms ease, background-color 400ms ease !important;
+}
+
+/* All text colors */
+html.light-theme .text-white {
+  color: #1c1c1e !important;
+}
+
+html.light-theme .text-white\/90 {
+  color: #1c1c1e !important;
+}
+
+html.light-theme .text-white\/80 {
+  color: #3a3a3c !important;
+}
+
+html.light-theme .text-white\/70,
+html.light-theme .text-white\/60 {
+  color: #636366 !important;
+}
+
+html.light-theme .text-white\/50 {
+  color: #7c7c80 !important;
+}
+
+html.light-theme .text-white\/40,
+html.light-theme .text-white\/30,
+html.light-theme .text-white\/20 {
+  color: #8e8e93 !important;
+}
+
+/* Colored text - iOS system colors */
+html.light-theme .text-blue-200,
+html.light-theme .text-blue-300,
+html.light-theme .text-blue-400 {
+  color: #007aff !important;
+}
+
+html.light-theme .text-purple-200,
+html.light-theme .text-purple-300,
+html.light-theme .text-purple-400,
+html.light-theme .text-indigo-200,
+html.light-theme .text-indigo-300,
+html.light-theme .text-indigo-400 {
+  color: #5856d6 !important;
+}
+
+html.light-theme .text-green-200,
+html.light-theme .text-green-300,
+html.light-theme .text-green-400,
+html.light-theme .text-emerald-200,
+html.light-theme .text-emerald-300,
+html.light-theme .text-emerald-400 {
+  color: #34c759 !important;
+}
+
+html.light-theme .text-red-200,
+html.light-theme .text-red-300,
+html.light-theme .text-red-400,
+html.light-theme .text-rose-200,
+html.light-theme .text-rose-300,
+html.light-theme .text-rose-400 {
+  color: #ff3b30 !important;
+}
+
+html.light-theme .text-yellow-200,
+html.light-theme .text-yellow-300,
+html.light-theme .text-yellow-400,
+html.light-theme .text-amber-200,
+html.light-theme .text-amber-300,
+html.light-theme .text-amber-400 {
+  color: #ff9500 !important;
+}
+
+html.light-theme .text-pink-200,
+html.light-theme .text-pink-300,
+html.light-theme .text-pink-400 {
+  color: #ff2d55 !important;
+}
+
+html.light-theme .text-teal-200,
+html.light-theme .text-teal-300,
+html.light-theme .text-teal-400,
+html.light-theme .text-cyan-200,
+html.light-theme .text-cyan-300,
+html.light-theme .text-cyan-400 {
+  color: #5ac8fa !important;
+}
+
+/* Backgrounds */
+html.light-theme .bg-white\/10,
+html.light-theme .bg-white\/20,
+html.light-theme .bg-white\/5 {
+  background: rgba(255, 255, 255, 0.9) !important;
+}
+
+html.light-theme .hover\:bg-white\/20:hover,
+html.light-theme .hover\:bg-white\/30:hover {
+  background: rgba(255, 255, 255, 1) !important;
+}
+
+/* iOS style buttons - gradient buttons become solid iOS blue */
+html.light-theme .bg-gradient-to-r.from-blue-500,
+html.light-theme .bg-gradient-to-r.from-indigo-500,
+html.light-theme .bg-gradient-to-r.from-purple-500 {
+  background: #007aff !important;
+  background-image: none !important;
+  color: white !important;
+  border: none !important;
+  box-shadow: 0 2px 8px rgba(0, 122, 255, 0.3) !important;
+}
+
+html.light-theme .bg-gradient-to-r.from-green-500,
+html.light-theme .bg-gradient-to-r.from-emerald-500 {
+  background: #34c759 !important;
+  background-image: none !important;
+  color: white !important;
+  border: none !important;
+  box-shadow: 0 2px 8px rgba(52, 199, 89, 0.3) !important;
+}
+
+html.light-theme .bg-gradient-to-r.from-red-500,
+html.light-theme .bg-gradient-to-r.from-rose-500,
+html.light-theme .bg-gradient-to-r.from-pink-500 {
+  background: #ff3b30 !important;
+  background-image: none !important;
+  color: white !important;
+  border: none !important;
+  box-shadow: 0 2px 8px rgba(255, 59, 48, 0.3) !important;
+}
+
+/* Keep gradient text visible */
+html.light-theme .bg-clip-text.text-transparent {
+  background: linear-gradient(135deg, #007aff 0%, #5856d6 50%, #ff2d55 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+}
+
+/* Borders - iOS uses subtle or no borders */
+html.light-theme .border,
+html.light-theme .border-2,
+html.light-theme .border-white\/20,
+html.light-theme .border-white\/30,
+html.light-theme .border-white\/10 {
+  border-color: rgba(60, 60, 67, 0.1) !important;
+}
+
+/* Specific colored borders */
+html.light-theme .border-purple-400\/30,
+html.light-theme .border-blue-400\/30,
+html.light-theme .border-green-400\/30,
+html.light-theme .border-emerald-400\/30,
+html.light-theme .border-yellow-400\/30,
+html.light-theme .border-red-400\/30,
+html.light-theme .border-pink-400\/30,
+html.light-theme .border-indigo-400\/30 {
+  border-color: rgba(60, 60, 67, 0.12) !important;
+}
+
+/* Colored card backgrounds - iOS grouped style */
+html.light-theme .bg-purple-500\/20,
+html.light-theme .bg-purple-500\/30,
+html.light-theme .bg-blue-500\/20,
+html.light-theme .bg-blue-500\/30,
+html.light-theme .bg-indigo-500\/20,
+html.light-theme .bg-indigo-500\/30 {
+  background: rgba(0, 122, 255, 0.06) !important;
+}
+
+html.light-theme .bg-green-500\/20,
+html.light-theme .bg-green-500\/30,
+html.light-theme .bg-emerald-500\/20,
+html.light-theme .bg-emerald-500\/30 {
+  background: rgba(52, 199, 89, 0.08) !important;
+}
+
+html.light-theme .bg-red-500\/20,
+html.light-theme .bg-red-500\/30,
+html.light-theme .bg-rose-500\/20,
+html.light-theme .bg-rose-500\/30,
+html.light-theme .bg-pink-500\/20,
+html.light-theme .bg-pink-500\/30 {
+  background: rgba(255, 59, 48, 0.06) !important;
+}
+
+html.light-theme .bg-yellow-500\/20,
+html.light-theme .bg-yellow-500\/30,
+html.light-theme .bg-amber-500\/20,
+html.light-theme .bg-amber-500\/30 {
+  background: rgba(255, 149, 0, 0.08) !important;
+}
+
+/* Shadows - iOS subtle shadows */
+html.light-theme .shadow-2xl,
+html.light-theme .shadow-xl,
+html.light-theme .shadow-lg {
+  box-shadow: 0 22px 44px -32px rgba(0, 0, 0, 0.45), 0 10px 26px -20px rgba(0, 0, 0, 0.28) !important;
+}
+
+html.light-theme .shadow-md {
+  box-shadow: 0 14px 30px -26px rgba(0, 0, 0, 0.35) !important;
+}
+
+/* Luxury motion - light theme */
+html.light-theme .container > * {
+  animation: ios-fade-up 600ms ease both;
+}
+
+html.light-theme .container > *:nth-child(2) { animation-delay: 40ms; }
+html.light-theme .container > *:nth-child(3) { animation-delay: 80ms; }
+html.light-theme .container > *:nth-child(4) { animation-delay: 120ms; }
+html.light-theme .container > *:nth-child(5) { animation-delay: 160ms; }
+
+html.light-theme .backdrop-blur-xl:not(nav *):hover,
+html.light-theme .backdrop-blur-md:not(nav *):hover,
+html.light-theme .backdrop-blur-sm:not(nav *):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 26px 50px -36px rgba(0, 0, 0, 0.5), 0 12px 24px -18px rgba(0, 0, 0, 0.3) !important;
+}
+
+html.light-theme .backdrop-blur-xl:not(nav *)::after,
+html.light-theme .backdrop-blur-md:not(nav *)::after,
+html.light-theme .backdrop-blur-sm:not(nav *)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(255,255,255,0.45), rgba(255,255,255,0.05));
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+html.light-theme .backdrop-blur-xl:not(nav *)::before,
+html.light-theme .backdrop-blur-md:not(nav *)::before,
+html.light-theme .backdrop-blur-sm:not(nav *)::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: radial-gradient(circle, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0) 60%);
+  opacity: 0;
+  pointer-events: none;
+  animation: ios-glow 3.5s ease-in-out infinite;
+}
+
+html.light-theme .bg-clip-text.text-transparent {
+  animation: ios-shimmer 4s ease-in-out infinite;
+  background-size: 200% 200% !important;
+}
+
+@keyframes ios-fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes ios-glow {
+  0%, 100% { opacity: 0.12; }
+  50% { opacity: 0.35; }
+}
+
+@keyframes ios-shimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.light-theme .container > *,
+  html.light-theme .bg-clip-text.text-transparent,
+  html.light-theme .backdrop-blur-xl::before,
+  html.light-theme .backdrop-blur-md::before,
+  html.light-theme .backdrop-blur-sm::before {
+    animation: none !important;
+  }
+}
+
+/* Remove colored shadows in light mode */
+html.light-theme .shadow-purple-500\/50,
+html.light-theme .shadow-blue-500\/50,
+html.light-theme .shadow-green-500\/50,
+html.light-theme .shadow-red-500\/50 {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Form inputs - iOS style */
+html.light-theme input,
+html.light-theme textarea,
+html.light-theme select {
+  background: #ffffff !important;
+  color: #1c1c1e !important;
+  border: 1px solid rgba(60, 60, 67, 0.15) !important;
+}
+
+html.light-theme input::placeholder,
+html.light-theme textarea::placeholder {
+  color: #8e8e93 !important;
+}
+
+html.light-theme select option {
+  background: white !important;
+  color: #1c1c1e !important;
+}
+
+html.light-theme input:focus,
+html.light-theme textarea:focus,
+html.light-theme select:focus {
+  border-color: #007aff !important;
+  box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.15) !important;
+}
+
+/* Darker readable text on light cards */
+html.light-theme .text-blue-200,
+html.light-theme .text-blue-300,
+html.light-theme .text-indigo-200,
+html.light-theme .text-indigo-300,
+html.light-theme .text-purple-200,
+html.light-theme .text-purple-300 {
+  color: #4338ca !important;
+}
+
+html.light-theme .text-emerald-200,
+html.light-theme .text-emerald-300,
+html.light-theme .text-green-200,
+html.light-theme .text-green-300 {
+  color: #047857 !important;
+}
+
+html.light-theme .text-red-200,
+html.light-theme .text-red-300 {
+  color: #b91c1c !important;
+}
+
+html.light-theme .text-yellow-200,
+html.light-theme .text-yellow-300,
+html.light-theme .text-orange-200,
+html.light-theme .text-orange-300 {
+  color: #b45309 !important;
+}
+
+html.light-theme .text-pink-200,
+html.light-theme .text-pink-300 {
+  color: #be185d !important;
+}
+
+/* Scrollbar iOS style */
+html.light-theme ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+html.light-theme ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+html.light-theme ::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 3px;
+}
+
+/* Animation spinner */
+html.light-theme .animate-spin {
+  border-color: #e5e5ea !important;
+  border-top-color: #007aff !important;
+}
+
+/* Dividers */
+html.light-theme .divide-y > * + * {
+  border-top-color: rgba(60, 60, 67, 0.12) !important;
+}
+
+/* Progress bars - preserve gradients for inline progress bars (they use style width) */
+html.light-theme .h-2 .bg-gradient-to-r,
+html.light-theme .h-2\.5 .bg-gradient-to-r,
+html.light-theme .h-3 .bg-gradient-to-r,
+html.light-theme .h-4 .bg-gradient-to-r,
+html.light-theme .h-6 .bg-gradient-to-r {
+  background-image: linear-gradient(to right, var(--tw-gradient-stops)) !important;
+}
+
+/* Tab-like active states */
+html.light-theme .border-b-2.border-purple-400,
+html.light-theme .border-b-2.border-blue-400 {
+  border-bottom-color: #007aff !important;
+}
+
+/* Checkbox styling */
+html.light-theme input[type="checkbox"] {
+  accent-color: #007aff;
+}
+
+/* ==================== DARK THEME (DEFAULT) ==================== */
+
+@layer utilities {
+  .animate-blob {
+    animation: blob 7s infinite;
+  }
+
+  .animation-delay-2000 {
+    animation-delay: 2s;
+  }
+
+  .animation-delay-4000 {
+    animation-delay: 4s;
+  }
+
+  @keyframes blob {
+    0%, 100% {
+      transform: translate(0, 0) scale(1);
+    }
+    33% {
+      transform: translate(30px, -50px) scale(1.1);
+    }
+    66% {
+      transform: translate(-20px, 20px) scale(0.9);
+    }
+  }
+
+  .fade-in {
+    animation: fadeIn 0.6s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .glass {
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  * {
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+/* Hide scrollbars for horizontal chip nav on mobile */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ==================== NAVIGATION SLIDER ==================== */
+.nav-slider {
+  position: relative;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+}
+
+.nav-slider > button {
+  scroll-snap-align: start;
+}
+
+/* Gradient fade edges for nav scroll */
+.nav-fade-left,
+.nav-fade-right {
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 48px;
+  z-index: 10;
+  transition: opacity 300ms ease;
+}
+
+.nav-fade-left {
+  left: 0;
+  background: linear-gradient(to right, var(--nav-fade-color, rgba(15, 23, 42, 1)) 0%, transparent 100%);
+}
+
+.nav-fade-right {
+  right: 0;
+  background: linear-gradient(to left, var(--nav-fade-color, rgba(15, 23, 42, 1)) 0%, transparent 100%);
+}
+
+html.light-theme .nav-fade-left {
+  background: linear-gradient(to right, #f2f2f7 0%, transparent 100%);
+}
+
+html.light-theme .nav-fade-right {
+  background: linear-gradient(to left, #f2f2f7 0%, transparent 100%);
+}
+
+/* Category tab styling */
+.nav-category-tab {
+  position: relative;
+  padding-bottom: 2px;
+}
+
+.nav-category-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(to right, #3b82f6, #8b5cf6);
+}
+
+/* ==================== TOUCH & ACCESSIBILITY ==================== */
+
+/* Minimum touch target size - 44px per WCAG */
+button, a, [role="button"], input, select, textarea {
+  min-height: 44px;
+}
+
+select, input[type="text"], input[type="email"], input[type="password"], textarea {
+  font-size: 16px !important; /* Prevents iOS zoom on focus */
+}
+
+/* Focus visible ring for keyboard navigation */
+:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+/* Safe area for notched devices */
+@supports (padding: max(0px)) {
+  .container {
+    padding-left: max(0.75rem, env(safe-area-inset-left));
+    padding-right: max(0.75rem, env(safe-area-inset-right));
+    padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+  }
+}
+
+/* ==================== MOBILE OPTIMIZATION ==================== */
+@media (max-width: 640px) {
+  /* Typography */
+  .text-5xl { font-size: 1.875rem !important; line-height: 2.25rem !important; }
+  .text-4xl { font-size: 1.5rem !important; line-height: 2rem !important; }
+  .text-3xl { font-size: 1.25rem !important; line-height: 1.75rem !important; }
+  .text-2xl { font-size: 1.125rem !important; line-height: 1.5rem !important; }
+
+  /* Spacing */
+  .p-10 { padding: 1.5rem !important; }
+  .p-8 { padding: 1.25rem !important; }
+  .p-6 { padding: 1rem !important; }
+  .p-5 { padding: 0.875rem !important; }
+  .px-10 { padding-left: 1.5rem !important; padding-right: 1.5rem !important; }
+  .px-8 { padding-left: 1.25rem !important; padding-right: 1.25rem !important; }
+  .px-6 { padding-left: 1rem !important; padding-right: 1rem !important; }
+  .py-5 { padding-top: 1rem !important; padding-bottom: 1rem !important; }
+  .py-4 { padding-top: 0.875rem !important; padding-bottom: 0.875rem !important; }
+  .py-3 { padding-top: 0.625rem !important; padding-bottom: 0.625rem !important; }
+  .py-3\.5 { padding-top: 0.75rem !important; padding-bottom: 0.75rem !important; }
+
+  /* Shape */
+  .rounded-3xl { border-radius: 1.25rem !important; }
+  .rounded-2xl { border-radius: 1rem !important; }
+  .rounded-xl { border-radius: 0.75rem !important; }
+
+  /* Better button sizing on mobile */
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* ==================== SMOOTH PAGE TRANSITIONS ==================== */
+.page-enter {
+  animation: page-slide-in 350ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@keyframes page-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==================== DARK THEME CONTRAST BOOST ==================== */
+/* Ensure sufficient contrast on dark backgrounds */
+.text-white\/70 {
+  color: rgba(255, 255, 255, 0.78) !important;
+}
+
+.text-white\/60 {
+  color: rgba(255, 255, 255, 0.68) !important;
+}
+
+.text-white\/50 {
+  color: rgba(255, 255, 255, 0.58) !important;
+}
+
+/* ==================== LIGHT THEME CONTRAST FIXES ==================== */
+html.light-theme .text-white\/70,
+html.light-theme .text-white\/60 {
+  color: #48484a !important;
+}
+
+html.light-theme .text-white\/50 {
+  color: #636366 !important;
+}
+
+html.light-theme .text-white\/40,
+html.light-theme .text-white\/30,
+html.light-theme .text-white\/20 {
+  color: #7c7c80 !important;
+}
